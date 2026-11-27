@@ -2,6 +2,22 @@
 
 Durable rules are in `CLAUDE.md`. This file is current status only.
 
+## Parked 2026-11-27
+The owner has paused Autopilot until there is money to launch it. Nothing is half-done; pick up from the list below.
+- The owner ran Stripe test checkout themselves and it worked (2026-11-27). I did not watch it.
+- No Twilio budget, so no real texting. $100 of Claude API credits is being kept for launch.
+- `foundation` (accounts, Stripe plans, the engine) is pushed and is 10 commits ahead of `main`, a clean
+  fast-forward. Merge only on "Yes, merge it".
+- Cron `autopilot_tick` stays off. Nothing new is deployed.
+
+**When the owner is ready to launch, in order:**
+1. Merge `foundation` into `main` if not done yet.
+2. Set `PIPELINE_KEY` on both Development functions, make one keyed request, then turn `autopilot_tick` on.
+3. Owner: set real plan prices and AI draft limits (now placeholders), then make live-mode Stripe products.
+4. Owner: buy Twilio; then build per-business numbers (Connections step) and time-based triggers.
+5. Wire AI-written messages to the Claude API (cheapest model that reads well).
+6. On a go-ahead: Development to Production, then deploy.
+
 ## Where things stand
 - Folder: `~/heurial-dev/heurial-design`
 - **Autopilot Engine, branch `engine`, merged into `foundation` (2026-11-18). On Catalyst Development; not on
